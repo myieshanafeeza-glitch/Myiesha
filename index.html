@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+
+    <style>
+        :root {
+            --blush: #FFF5F5;
+            --cream: #F5E6CC;
+            --dusty: #C08497;
+            --mauve: #A67C8B;
+            --sage: #A8B5A0;
+            --cocoa: #6F5650;
+            --dark: #44343B;
+            --text: #40343A;
+            --muted: #796A70;
+            --white: #FFFCFA;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--blush);
+            color: var(--text);
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--dusty);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        /* PROFIL */
+        .profile {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--white);
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(111,86,80,0.08);
+        }
+
+        .profile img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--cream);
+            object-fit: cover;
+        }
+
+        .profile h2 {
+            color: var(--dusty);
+        }
+
+        /* KEMAMPUAN AKADEMIK */
+        .skills {
+            background-color: #FCEDEF;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .skills h2 {
+            color: var(--cocoa);
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .skill-card {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+        }
+
+        .skill-card p {
+            line-height: 1.6;
+        }
+
+        /* MATEMATIKA */
+        .math {
+            background-color: var(--cream);
+            border-color: var(--dusty);
+        }
+
+        .math h3 {
+            color: #A65D72;
+        }
+
+        .math .progress {
+            background-color: #EAD6D9;
+        }
+
+        .math .progress-fill {
+            background-color: var(--dusty);
+        }
+
+        /* BAHASA INDONESIA */
+        .indonesia {
+            background-color: #EEF3EA;
+            border-color: var(--sage);
+        }
+
+        .indonesia h3 {
+            color: #71866A;
+        }
+
+        .indonesia .progress {
+            background-color: #DCE7D7;
+        }
+
+        .indonesia .progress-fill {
+            background-color: #84977A;
+        }
+
+        /* SOSIOLOGI */
+        .sosiologi {
+            background-color: #F3EDF4;
+            border-color: var(--mauve);
+        }
+
+        .sosiologi h3 {
+            color: #89677D;
+        }
+
+        .sosiologi .progress {
+            background-color: #E6DCE9;
+        }
+
+        .sosiologi .progress-fill {
+            background-color: var(--mauve);
+        }
+
+        /* PKN */
+        .pkn {
+            background-color: #F8F0E5;
+            border-color: #B58A5A;
+        }
+
+        .pkn h3 {
+            color: #967044;
+        }
+
+        .pkn .progress {
+            background-color: #EDDFC9;
+        }
+
+        .pkn .progress-fill {
+            background-color: #B58A5A;
+        }
+
+        /* PROGRESS BAR */
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 10px;
+            border-radius: 10px;
+        }
+
+        /* PROYEK DAN KARYA */
+        .projects {
+            background-color: var(--white);
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .projects h2 {
+            color: var(--cocoa);
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .project-card {
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+        }
+
+        .project-card p {
+            line-height: 1.7;
+        }
+
+        .project-card h3 {
+            color: var(--cocoa);
+        }
+
+        .category {
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .project-card a {
+            display: inline-block;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        /* PROYEK 1 */
+        .project-one {
+            background-color: #FCEDEF;
+            border-color: var(--dusty);
+        }
+
+        .project-one .category {
+            color: #A65D72;
+        }
+
+        .project-one a {
+            background-color: var(--dusty);
+        }
+
+        /* PROYEK 2 */
+        .project-two {
+            background-color: #EEF3EA;
+            border-color: var(--sage);
+        }
+
+        .project-two .category {
+            color: #71866A;
+        }
+
+        .project-two a {
+            background-color: #84977A;
+        }
+
+        /* PROYEK 3 */
+        .project-three {
+            background-color: #F3EDF4;
+            border-color: var(--mauve);
+        }
+
+        .project-three .category {
+            color: #89677D;
+        }
+
+        .project-three a {
+            background-color: var(--mauve);
+        }
+
+        /* KONTAK */
+        .contact {
+            background-color: var(--dark);
+            color: white;
+            padding: 35px 22px;
+            margin: 20px auto;
+            max-width: 660px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .contact h2 {
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .contact p {
+            color: #E8DDE0;
+            line-height: 1.7;
+        }
+
+        .contact a {
+            display: block;
+            color: white;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .contact a span {
+            display: block;
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 5px;
+        }
+
+        .whatsapp {
+            background-color: #84977A;
+        }
+
+        .instagram {
+            background-color: var(--dusty);
+        }
+
+        .email {
+            background-color: var(--mauve);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--cocoa);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .skills, .projects, .contact {
+                margin: 15px;
+            }
+
+            .profile {
+                margin: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1 style="margin: 0;">Portofolio Saya</h1>
+        <p style="margin-bottom: 0;">
+            Pelajar | Calon Mahasiswa Hukum
+        </p>
+    </header>
+
+    <!-- PROFIL -->
+    <section class="profile">
+        <img src="M.jpeg" alt="Foto profil">
+
+        <h2>MYIESHA NAFEEZA AULIA</h2>
+
+        <p style="line-height: 1.8;">
+            Halo! Saya Myiesha Nafeeza Aulia, seorang pelajar
+            yang tertarik dengan dunia politik. Saya sedang
+            belajar PKN dan SOSIOLOGI untuk mewujudkan cita cita
+            saya sebagai legal corporate yang berguna dan dapat diandalkan.
+        </p>
+    </section>
+
+    <!-- KEMAMPUAN AKADEMIK -->
+    <section class="skills">
+
+        <h2>Kemampuan Akademik</h2>
+
+        <p class="section-desc">
+            Mata pelajaran yang saya pelajari dan
+            kembangkan selama menempuh pendidikan di SMA.
+        </p>
+
+        <!-- MATEMATIKA -->
+        <div class="skill-card math">
+            <h3>📐 Matematika</h3>
+
+            <p>
+                Mampu memahami konsep matematika,
+                melakukan perhitungan, dan menyelesaikan soal.
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+
+            <p>Contoh penguasaan: 65%</p>
+        </div>
+
+        <!-- BAHASA INDONESIA -->
+        <div class="skill-card indonesia">
+            <h3>📚 Bahasa Indonesia</h3>
+
+            <p>
+                Mampu memahami bacaan, menulis teks,
+                dan menyampaikan pendapat dengan baik.
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" style="width: 95%;"></div>
+            </div>
+
+            <p>Contoh penguasaan: 95%</p>
+        </div>
+
+        <!-- SOSIOLOGI -->
+        <div class="skill-card sosiologi">
+            <h3>🌎 Sosiologi</h3>
+
+            <p>
+                Mampu memahami konsep dan teori sosiologi,
+
+    menganalisis fenomena sosial, serta memahami
+
+    interaksi dan dinamika dalam kehidupan masyarakat.
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" style="width: 93%;"></div>
+            </div>
+
+            <p>Contoh penguasaan: 93%</p>
+        </div>
+
+        <!-- PKN -->
+        <div class="skill-card pkn">
+            <h3>📝 PKN</h3>
+
+            <p>
+                Mampu memahami nilai-nilai Pancasila,
+
+    hak dan kewajiban warga negara, serta
+
+    menganalisis isu-isu kewarganegaraan dan
+
+    penerapan hukum dalam kehidupan bermasyarakat.
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+
+            <p>Contoh penguasaan: 90%</p>
+        </div>
+
+    </section>
+
+    <!-- PROYEK DAN KARYA -->
+    <section class="projects">
+
+        <h2>Proyek dan Karya Saya</h2>
+
+        <p class="section-desc">
+            Berikut beberapa proyek dan karya yang saya
+            kerjakan selama belajar di SMA.
+        </p>
+
+        <!-- PROYEK 1 -->
+        <div class="project-card project-one">
+
+            <p class="category">SENI BUDAYA</p>
+
+            <h3>Two Point Perspective Sketch</h3>
+
+            <p>
+                Sketsa manual menggunakan prinsip perspektif dua titik hilang. Karya ini menampilkan visualisasi sudut pertokoan kota (kafe, barbershop, bioskop, dan restoran HokBen) beserta elemen trotoar untuk menghadirkan kesan kedalaman ruang tiga dimensi yang proporsional.
+            </p>
+
+            <p>
+                Kemampuan: Ketelitian dalam menjaga keseimbangan garis, skala objek, dan tata letak visual.
+            </p>
+
+            <a href="https://www.instagram.com/p/DgUhSL_ik9C/?knvt=MXB0N2dvMW4xcDJscw==">
+                Lihat Proyek
+            </a>
+   <a href="https://drive.google.com/file/d/11Di6cnvrVKTZD1Jm_FfdmauPZXaJXfTf/view?usp=drivesdk">
+                Lihat Proyek
+            </a>
+  <a href="https://drive.google.com/file/d/117li2uDbqP0osSttdFcMllwIS0vEPIxn/view?usp=drivesdk">
+                Lihat Proyek
+            </a>
+        </div>
+
+        <!-- PROYEK 2 -->
+        <div class="project-card project-two">
+
+            <p class="category">BAHASA INGGRIS</p>
+
+            <h3>PROCEDURE TEXT</h3>
+
+            <p>
+                Membuat journal edukasi mengenai materi procedure text yang dirancang dengan elemen visual menarik agar pembaca tetap antusias dan tidak mudah bosan saat belajar.
+            </p>
+
+            <p>
+                Kemampuan: mengdekorasi, desain, mengatur tata letak.
+            </p>
+
+            <a href="https://www.instagram.com/p/DgUjq2pCPLm/?jplx=MTA1aGV2bGE1cGl6aQ==">
+                Lihat Karya
+            </a>
+   <a href="https://drive.google.com/file/d/15vxsF3ni_m0MfVGJXMw8_EfRl3Cri49s/view?usp=drivesdk">
+                Lihat Karya
+            </a>
+  <a href="https://drive.google.com/file/d/1iOt-iwF2TbIg1Ohdwv-QQWZZT8F2a_60/view?usp=drivesdk">
+                Lihat Karya
+            </a>
+        </div>
+        <!-- PROYEK 3 -->
+        <div class="project-card project-three">
+
+            <p class="category">Bahasa Indonesia</p>
+
+            <h3>Membuat Cerita Pendek</h3>
+
+            <p>
+                Menyusun cerpen bertema perjuangan berdamai dengan luka batin berjudul "Nahkoda Terbaik Tau Kemana Arah Berlayar", sekaligus membedah struktur alur dan unsur intrinsik cerita
+            </p>
+
+            <p>
+                Kemampuan: Membuat Cerita Pendek, Menganalisis Unsur Intrinsik.
+            </p>
+
+            <a href="https://drive.google.com/file/d/1pwc5jGA1wzRMW-Moc6oBy1pPJ08yhqHM/view?usp=drivesdk">
+                Lihat Karya
+            </a>
+<a href="https://drive.google.com/file/d/1AuPh8ZYCwv5jbgNoijMvCPQ9317gGRxS/view?usp=drivesdk">
+                Lihat Karya
+            </a>
+<a href="https://drive.google.com/file/d/12qld6YhOrpkD4AgspY6BlYoQ9EMNIXhh/view?usp=drivesdk">
+                Lihat Karya
+            </a>
+        </div>
+
+    </section>
+
+    <!-- HUBUNGI SAYA -->
+    <section class="contact">
+
+        <h2>Hubungi Saya</h2>
+
+        <p>
+            Terima kasih sudah singgah di ruang karya saya.
+Mari berdiskusi dan menciptakan sesuatu yang bermakna bersama!.
+        </p>
+
+        <!-- WHATSAPP -->
+        <a class="whatsapp"
+           href="https://wa.me/qr/6FMTB3YLO2XAH1"
+           target="_blank"
+           rel="noopener noreferrer">
+            💬 WhatsApp
+            <span>Kirimkan Pertanyaanmu Disini</span>
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a class="instagram"
+           href="https://www.instagram.com/achaeshaa?dmpr=MWNyODdwN3V3Y3FxNA%3D%3D&utm_source=qr"
+           target="_blank"
+           rel="noopener noreferrer">
+            📸 Instagram
+            <span>Ikuti Keseruan Saya!</span>
+        </a>
+
+            <!-- EMAIL -->
+        <a class="email"
+           href="mailto:myieshanafeeza40@gmail.com">
+            ✉️ Email
+            <span>Kirim pesan melalui email</span>
+        </a>
+
+
+        <p style="font-size: 12px; margin-top: 25px;">
+            © 2026 Myiesha Nafeeza Aulia | Portofolio Pribadi
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="margin: 0;">
+            &copy; 2026 Myiesha Nafeeza Aulia.
+            Dibuat dengan HTML dan CSS.
+        </p>
+    </footer>
+
+</body>
+</html>
